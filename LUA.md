@@ -5,10 +5,10 @@
 | v188  | 5.1 |
 | v230+ | 5.3 |
 
-### Compilers
+### Compiler
 - https://luabinaries.sourceforge.net/
 
-### Decompilers
+### Decompiler
 - https://luadec.metaworm.site/
 - https://github.com/viruscamp/luadec
 - https://github.com/HansWessels/unluac
