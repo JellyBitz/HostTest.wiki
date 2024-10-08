@@ -65,4 +65,20 @@ LuaInsertNpc(3,"NPC_CH_EVENT_KISAENG1","NPC_CH_EVENT_KISAENG2","NPC_CH_EVENT_KIS
 
 ---
 
+### LuaInsertDropItem
+Registers a global item which will be dropping from all monsters
+```jade
+LuaInsertDropItem(count,codenames,drop_ratios)
+```
+- PARAMETERS : 
+  - count (`int`) ─ Number of items to be set
+  - codenames (`*args` as `string`) ─ Codename from item
+  - drop_chance (`*args` as `int` [0,100]) ─ Chance of drop as percent
+
+<sub>Example</sub>
+```py
+LuaInsertDropItem(2,"ITEM_ETC_MOON_GEM",100,"ITEM_ETC_MOON_POT",100)
+```
+
+---
 
