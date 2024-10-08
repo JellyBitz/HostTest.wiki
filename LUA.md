@@ -17,34 +17,44 @@
 
 ### LuaInsertQuest
 Registers a function to be used for quests
-
+```c
+LuaInsertQuest(type_id,file_name,func_name)
+```
 - PARAMETERS : 
   - type_id (`int`) ─ ? (Always 1)
   - file_name (`string`) ─ Filename where is allocated the function to register
   - func_name (`string`) ─ Function name to register
-```py
-LuaInsertQuest(1,"quest.sct","QNO_SD_RE_001")
-```
+- EXAMPLE :
+  - ```py
+    LuaInsertQuest(1,"quest.sct","QNO_SD_RE_001")
+    ```
 
 ### LuaInsertEvent
 Registers a function to be used as an event
+```c
+LuaInsertEvent(type_id,file_name,func_name)
+```
 - PARAMETERS : 
   - type_id (`int`) ─ ? (Always 1)
   - file_name (`string`) ─ Filename where is allocated the function to register
   - func_name (`string`) ─ Function name to register
-```py
-LuaInsertEvent(1,"event.sct","QEV_LEVEL_CH_POTION")
-```
+- EXAMPLE :
+  - ```py
+    LuaInsertEvent(1,"event.sct","QEV_LEVEL_CH_POTION")
+    ```
 
 ### LuaInsertNpc
 Links the NPC to execute the current function process
+```c
+LuaInsertEvent(count,codenames)
+```
 - PARAMETERS : 
   - count (`int`) ─ Number of NPC to be linked
   - codenames (`*args` as `string`) ─ Codenames from NPC
-
-```py
-LuaInsertNpc(3,"NPC_CH_EVENT_KISAENG1","NPC_CH_EVENT_KISAENG2","NPC_CH_EVENT_KISAENG3")
-```
+- EXAMPLE :
+  - ```py
+    LuaInsertNpc(3,"NPC_CH_EVENT_KISAENG1","NPC_CH_EVENT_KISAENG2","NPC_CH_EVENT_KISAENG3")
+    ```
 
 
 
