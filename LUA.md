@@ -26,7 +26,17 @@ Registers a function to be used for quests
 ```py
 LuaInsertQuest(1,"quest.sct","QNO_SD_RE_001")
 ```
+### LuaInsertEvent
+Registers a function to be used as an event
 
+- PARAMETERS : 
+  - type_id (`int`) ─ ? (Always 1)
+  - file_name (`string`) ─ Filename where is allocated the function to register
+  - func_name (`string`) ─ Function name to register
+
+```py
+LuaInsertEvent(1,"event.sct","QEV_LEVEL_CH_POTION")
+```
 
 
 
