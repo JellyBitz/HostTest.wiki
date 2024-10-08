@@ -15,7 +15,7 @@
 
 ## API Functions
 
-### LuaInsertQuest`(type_id,file_name,func_name)`
+### LuaInsertQuest
 
 Registers a function to be used for quests
 
@@ -24,7 +24,9 @@ Registers a function to be used for quests
   - file_name (`string`) ─ Filename where is allocated the function to register
   - func_name (`string`) ─ Function name to register
 
-
+```py
+LuaInsertQuest(1, "Event.sct", "MyFunction")
+```
 
 
 
