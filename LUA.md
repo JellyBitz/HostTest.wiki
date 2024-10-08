@@ -54,7 +54,7 @@ LuaInsertEvent(1,"event.sct","QEV_LEVEL_CH_POTION")
 ### LuaInsertNpc
 Links the NPC to execute the current function process
 ```jade
-LuaInsertEvent(count,codenames)
+LuaInsertNpc(count,codenames)
 ```
 - PARAMETERS : 
   - count (`int`) ─ Number of NPC to be linked
