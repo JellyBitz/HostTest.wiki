@@ -15,10 +15,10 @@ Decompiler :
 
 ---
 
-# API Functions
+### API Functions
 
-
-
+#### `LuaInsertQuest(typeId, fileName, functionName)`
+Registers a function to be used for quests
 
 
 
