@@ -15,7 +15,7 @@
 
 ## API Functions
 
-### LuaInsertQuest( type_id, file_name, func_name )
+### LuaInsertQuest
 
 Registers a function to be used for quests
 
