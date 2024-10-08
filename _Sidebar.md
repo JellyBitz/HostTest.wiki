@@ -1,3 +1,2 @@
-[[HOME]]
-
-[[CHILD]]
+- [[HOME]]
+- [[LUA]]
