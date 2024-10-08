@@ -5,10 +5,10 @@
 | v188  | 5.1 |
 | v230+ | 5.3 |
 
-Compiler :
+### Compilers :
 - https://luabinaries.sourceforge.net/
 
-Decompiler :
+### Decompilers :
 - https://luadec.metaworm.site/
 - https://github.com/viruscamp/luadec
 - https://github.com/HansWessels/unluac
@@ -20,9 +20,9 @@ Decompiler :
 Registers a function to be used for quests
 
 - PARAMETERS : 
-  - typeId (int) ─ ?
-  - file_name (string) ─ Filename where is allocated the function to register
-  - func_name (string) ─ Function name to register
+  - typeId (`int`) ─ ?
+  - file_name (`string`) ─ Filename where is allocated the function to register
+  - func_name (`string`) ─ Function name to register
 
 
 
