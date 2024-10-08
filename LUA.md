@@ -13,7 +13,6 @@ Decompiler :
 - https://github.com/viruscamp/luadec
 - https://github.com/HansWessels/unluac
 
----
 ## API Functions
 
 ### LuaInsertQuest(typeId, file_name, func_name)
