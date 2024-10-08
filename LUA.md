@@ -14,14 +14,16 @@ Decompiler :
 - https://github.com/HansWessels/unluac
 
 ---
+## API Functions
 
-### API Functions
+### LuaInsertQuest(typeId, fileName, funcName)
 
-#### `LuaInsertQuest(typeId, fileName, functionName)`
 Registers a function to be used for quests
 
-
-
+- PARAMETERS : 
+  - typeId (int) ─ ?
+  - fileName (string) ─ Filename where is allocated the function to register
+  - funcName (string) ─ Function name to register
 
 
 
