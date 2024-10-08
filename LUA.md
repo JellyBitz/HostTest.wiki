@@ -1,4 +1,4 @@
-[LUA](https://www.lua.org/about.html) is used as an extension scripting language to handle the talking interactions between NPC and player.
+[LUA](https://www.lua.org/about.html) is used as an extension scripting language to handle the interactions between NPC and player.
 
 |  SRO  | LUA |
 |-------|-----|
