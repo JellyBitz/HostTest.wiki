@@ -20,7 +20,7 @@
 Registers a function to be used for quests
 
 - PARAMETERS : 
-  - type_id (`int`) ─ ?
+  - type_id (`int`) ─ ? (Always 1)
   - file_name (`string`) ─ Filename where is allocated the function to register
   - func_name (`string`) ─ Function name to register
 
