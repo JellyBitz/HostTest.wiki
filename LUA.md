@@ -16,7 +16,6 @@
 ## API Functions
 
 ### LuaInsertQuest
-
 Registers a function to be used for quests
 
 - PARAMETERS : 
@@ -25,8 +24,9 @@ Registers a function to be used for quests
   - func_name (`string`) ─ Function name to register
 
 ```py
-LuaInsertQuest(1, "Event.sct", "MyFunction")
+LuaInsertQuest(1,"quest.sct","QNO_SD_RE_001")
 ```
+
 
 
 
