@@ -16,14 +16,14 @@ Decompiler :
 ---
 ## API Functions
 
-### LuaInsertQuest(typeId, fileName, funcName)
+### LuaInsertQuest(typeId, file_name, func_name)
 
 Registers a function to be used for quests
 
 - PARAMETERS : 
   - typeId (int) ─ ?
-  - fileName (string) ─ Filename where is allocated the function to register
-  - funcName (string) ─ Function name to register
+  - file_name (string) ─ Filename where is allocated the function to register
+  - func_name (string) ─ Function name to register
 
 
 
