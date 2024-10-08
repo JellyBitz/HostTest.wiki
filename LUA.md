@@ -15,12 +15,12 @@
 
 ## API Functions
 
-### LuaInsertQuest( typeId, file_name, func_name )
+### LuaInsertQuest( type_id, file_name, func_name )
 
 Registers a function to be used for quests
 
 - PARAMETERS : 
-  - typeId (`int`) ─ ?
+  - type_id (`int`) ─ ?
   - file_name (`string`) ─ Filename where is allocated the function to register
   - func_name (`string`) ─ Function name to register
 
