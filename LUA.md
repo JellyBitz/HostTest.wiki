@@ -89,7 +89,7 @@ SetEventOne(event_id,codename,unk1,unk2,unk3)
 ```
 - PARAMETERS : 
   - event_id (`int`) ─ Unique identifier for the event
-  - codename (`string`) ─ Codename from the text reference
+  - codename (`string`) ─ Codename from text reference
   - unk1 (`int`) ─ ? (1)
   - unk2 (`int`) ─ ? (1)
   - unk3 (`int`) ─ ? (0, 1)
@@ -145,7 +145,7 @@ InsertPayItemRatio(count,ratios)
 ```
 - PARAMETERS : 
   - count (`int`) ─ Number of ratios to be set
-  - ratios (`*args` as `float`) ─ Percent values, the sum of the values should give 100
+  - ratios (`*args` as `float`) ─ Percent values, the sum should give 100
 
 <sub>Example</sub>
 ```lua
@@ -153,3 +153,47 @@ InsertPayItemRatio(3,32.5,32.5,35)
 ```
 
 ---
+
+### InsertMenuStringList
+Links NPC dialog texts to the results from action events at the current function process
+```jade
+InsertMenuStringList(npc_codename,event_count,event_codename,dialog_codename)
+```
+- PARAMETERS : 
+  - npc_codename (`int`) ─ Codename from NPC to link
+  - event_count (`int`) ─ Number of event results to be set
+  - event_codename (`*args` as `string`) ─ Codename from event result
+  - text_codename (`*args` as `string`) ─ Codename from text reference to show
+
+<sub>Example</sub>
+```lua
+InsertMenuStringList("NPC_CH_EVENT_KISAENG1", 5,
+  "EVENT_MENUSTRING_GREETING","SN_NPC_CH_EVENT_KISAENG1_QS",
+  "EVENT_MENUSTRING_REQUEST_ACCEPT_QUEST","SN_TALK_QEV_CH_EVENT_KISAENG_GLOBAL2011_2_A",
+  "EVENT_MENUSTRING_NOT_ACHIEVED","SN_TALK_QEV_CH_EVENT_KISAENG_GLOBAL2011_2_E",
+  "EVENT_MENUSTRING_INVENTORY_FULL","SN_TALK_QEV_CH_EVENT_KISAENG_GLOBAL2011_2_D",
+  "EVENT_MENUSTRING_ACHIEVED","SN_TALK_QEV_CH_EVENT_KISAENG_GLOBAL2011_2_C"
+)
+```
+
+---
+
+### LuaInsertFunctionStringList
+Register the callback function which handles the talking process from event
+```jade
+LuaInsertFunctionStringList(unk1,unk2,callback_name)
+```
+- PARAMETERS : 
+  - unk1 (`int`) ─ ? (1)
+  - unk2 (`string`) ─ ? ("CONVERSATION_SINGLE")
+  - callback_name (`string`) ─ Name of the callback function from first action
+
+<sub>Example</sub>
+```lua
+CONVERSATION_SINGLE = 0
+LuaInsertFunctionStringList(1,"CONVERSATION_SINGLE","KISAENG_LETTER_THANKS_Conversation")
+-- ...
+function KISAENG_LETTER_THANKS_Conversation(conversation_state,npc_codename)
+  --- code here
+end
+```
