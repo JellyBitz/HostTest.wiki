@@ -83,7 +83,7 @@ LuaInsertDropItem(2,"ITEM_ETC_MOON_GEM",100,"ITEM_ETC_MOON_POT",100)
 ---
 
 ### SetEventOne
-Set text from the first trigger action on event
+Set text from the first action at npc talk
 ```jade
 SetEventOne(event_id,codename,unk1,unk2,unk3)
 ```
@@ -103,7 +103,7 @@ SetEventOne(EventID,"SN_QEV_LEVEL_CH_POTION",1,1,0)
 ---
 
 ### SetEventTwo
-Set texts from all possible trigger actions on event
+Sets a text list from all possible actions at npc talk
 ```jade
 SetEventTwo(count,codenames)
 ```
@@ -113,7 +113,10 @@ SetEventTwo(count,codenames)
 
 <sub>Example</sub>
 ```lua
-SetEventTwo(2,"SN_TALK_QEV_LEVEL_CH_POTION_B","SN_TALK_COMMON_EXIT")
+SetEventTwo(2,
+  "SN_TALK_QEV_LEVEL_CH_POTION_B",
+  "SN_TALK_COMMON_EXIT"
+)
 ```
 
 ---
@@ -179,7 +182,7 @@ InsertMenuStringList("NPC_CH_EVENT_KISAENG1", 5,
 ---
 
 ### LuaInsertFunctionStringList
-Register the callback function which handles the talking process from event
+Register a callback function which handles the talking process from npc
 ```jade
 LuaInsertFunctionStringList(unk1,unk2,callback_name)
 ```
@@ -192,8 +195,166 @@ LuaInsertFunctionStringList(unk1,unk2,callback_name)
 ```lua
 CONVERSATION_SINGLE = 0
 LuaInsertFunctionStringList(1,"CONVERSATION_SINGLE","KISAENG_LETTER_THANKS_Conversation")
+
 -- ...
+
 function KISAENG_LETTER_THANKS_Conversation(conversation_state,npc_codename)
   --- code here
 end
 ```
+
+---
+
+### LuaNpcHandlerNum
+Returns the unique id from NPC which is executing the current process
+```jade
+LuaNpcHandlerNum()
+```
+- RETURNS : (`int`) ─ unique identifier of NPC
+
+<sub>Example</sub>
+```lua
+npcId = LuaNpcHandlerNum()
+```
+
+---
+
+### LuaSetCurPage
+Sets the page number to track the loop process through the callback function from [LuaInsertFunctionStringList](#LuaInsertFunctionStringList)
+```jade
+LuaSetCurPage(number)
+```
+- PARAMETERS : 
+  - number (`int`) ─ Page number to be set
+
+<sub>Example</sub>
+```lua
+pageNum = 1
+LuaSetCurPage(pageNum)
+```
+
+---
+
+### LuaGetCurPage
+Gets the page number to track the loop process through the callback function from [LuaInsertFunctionStringList](#LuaInsertFunctionStringList)
+```jade
+LuaGetCurPage()
+```
+- RETURNS : (`int`) ─ Last page number being set
+
+<sub>Example</sub>
+```lua
+currentPage = LuaGetCurPage()
+if currentPage == 1 then
+-- code here
+elseif currentPage == 2 then
+-- code here
+else
+-- code here
+end
+```
+
+---
+
+### LuaShowMenu
+Sets the dialog and the actions from menu to be shown at the next callback from [LuaInsertFunctionStringList](#LuaInsertFunctionStringList)
+```jade
+LuaShowMenu(type,actionlist_index_begin,actionlist_size,npc_id)
+```
+- PARAMETERS : 
+  - type (`int`) ─ Type of dialog event to be shown 
+    - 5 = GREETING
+    - 3 = ACHIEVED
+    - 1 = NOT_ACHIEVED
+  - actionlist_index_begin (`int`) ─ Actions list index from [SetEventTwo](#SetEventTwo)
+  - actionlist_size (`int`) ─ Actions list size
+  - npc_id (`int`) ─ unique identifier of NPC
+
+<sub>Example</sub>
+```lua
+SetEventTwo(3,
+  "SN_TALK_QEV_LEVEL_CH_POTION_A", -- index: 0
+  "SN_TALK_QEV_LEVEL_CH_POTION_B", -- index: 1
+  "SN_TALK_COMMON_EXIT" -- index: 2
+)
+
+-- ...
+
+MENU_TYPE_GREETING = 5
+-- [ SN_TALK_QEV_LEVEL_CH_POTION_B, SN_TALK_COMMON_EXIT ]
+idx = 1
+size = 2
+LuaShowMenu(MENU_TYPE_GREETING,EventID,idx,size,LuaNpcHandlerNum())
+```
+
+---
+
+### LuaTerminateMenu
+Stop the NPC talking loop from the callbacks at [LuaInsertFunctionStringList](#LuaInsertFunctionStringList)
+```jade
+LuaTerminateMenu()
+```
+
+---
+
+### LuaEventInQuireSameItem
+Check inventory items from player talking, used also to count them
+```jade
+LuaEventInQuireSameItem(unk1,codename,type,unk2)
+```
+- PARAMETERS : 
+  - unk1 (`int`) ─ ? (0)
+  - codename (`string`) ─ Codename of the item to search
+  - type (`int`) ─ Type of the searching method
+    - 0 = INQUIRE_SAMEITEM_OP_FIND_FIRST_SLOT ─ First inventory slot to be found
+    - 1 = INQUIRE_SAMEITEM_OP_COUNT_FIRST_ITEM ─ Count the stack from first inventory slot found
+    - 2 = INQUIRE_SAMEITEM_OP_COUNT_ALL_SAMEITEM ─ Count all inventory items found
+  - unk2 (`int`) ─ ? (0,-1)
+
+<sub>Example</sub>
+```lua
+function GetSlotFromItem(codename)
+  return LuaEventInQuireSameItem(0,codename,INQUIRE_SAMEITEM_OP_FIND_FIRST_SLOT,-1)
+end
+
+-- ...
+
+slot = GetSlotFromItem("ITEM_CH_BLADE_01_A")
+if slot > 0 then
+  -- item found
+end
+```
+
+---
+
+### LuaDelItem_EXT
+Deletes an inventory item from player talking
+```jade
+LuaDelItem_EXT(unk1,slot,amount,reason_id,unk2)
+```
+- PARAMETERS : 
+  - unk1 (`int`) ─ ? (0)
+  - slot (`int`) ─ Slot from item
+  - amount (`int`) - Amount to remove
+  - reason_id (`int`) ─ System operation reason identifier
+    -   0 = SYSOP_REASON_QUEST
+    -   1 = SYSOP_REASON_EVENT
+    -   2 = SYSOP_REASON_DRAINED
+    -   3 = SYSOP_REASON_WITHDRAW
+    -   4 = SYSOP_REASON_ALCHEMY_REINFORCE
+    -   5 = SYSOP_REASON_FLEAMARKET_NETWORK
+    -   6 = SYSOP_REASON_SIEGE
+    - 255 = SYSOP_REASON_INVALID
+  - unk2 (`int`) ─ ? (0)
+
+<sub>Example</sub>
+```lua
+slot = GetSlotFromItem("ITEM_CH_BLADE_01_A")
+if slot > 0 then
+  -- item found
+  LuaDelItem_EXT(unk1,slot,1,SYSOP_REASON_DRAINED,0)
+end
+```
+
+
+
