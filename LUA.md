@@ -328,22 +328,22 @@ end
 ---
 
 ### LuaDelItem_EXT
-Deletes an inventory item from player talking
+Delete an inventory item from player talking
 ```jade
 LuaDelItem_EXT(unk1,slot,amount,reason_id,unk2)
 ```
 - PARAMETERS : 
   - unk1 (`int`) ─ ? (0)
   - slot (`int`) ─ Slot from item
-  - amount (`int`) - Amount to remove
+  - amount (`int`) - Amount of items to delete
   - reason_id (`int`) ─ System operation reason identifier
-    -   0 = SYSOP_REASON_QUEST
-    -   1 = SYSOP_REASON_EVENT
-    -   2 = SYSOP_REASON_DRAINED
-    -   3 = SYSOP_REASON_WITHDRAW
-    -   4 = SYSOP_REASON_ALCHEMY_REINFORCE
-    -   5 = SYSOP_REASON_FLEAMARKET_NETWORK
-    -   6 = SYSOP_REASON_SIEGE
+    - 0 = SYSOP_REASON_QUEST
+    - 1 = SYSOP_REASON_EVENT
+    - 2 = SYSOP_REASON_DRAINED
+    - 3 = SYSOP_REASON_WITHDRAW
+    - 4 = SYSOP_REASON_ALCHEMY_REINFORCE
+    - 5 = SYSOP_REASON_FLEAMARKET_NETWORK
+    - 6 = SYSOP_REASON_SIEGE
     - 255 = SYSOP_REASON_INVALID
   - unk2 (`int`) ─ ? (0)
 
@@ -352,8 +352,46 @@ LuaDelItem_EXT(unk1,slot,amount,reason_id,unk2)
 slot = GetSlotFromItem("ITEM_CH_BLADE_01_A")
 if slot > 0 then
   -- item found
-  LuaDelItem_EXT(unk1,slot,1,SYSOP_REASON_DRAINED,0)
+  LuaDelItem_EXT(0,slot,1,SYSOP_REASON_DRAINED,0)
 end
+```
+
+---
+
+### LuaAddItem_EXT
+Add an item to the inventory from player talking
+```jade
+LuaAddItem_EXT(event_id,unk1,amount,reason_id,randomize_stats,unk2,payitem_index)
+```
+- PARAMETERS : 
+  - event_id (`int`) ─ Unique identifier for the event
+  - unk1 (`int`) ─ ? (0)
+  - amount (`int`) ─ Amount of items to add
+  - reason_id (`int`) ─ System operation reason identifier
+    - 0 = SYSOP_REASON_QUEST
+    - 1 = SYSOP_REASON_EVENT
+    - 2 = SYSOP_REASON_DRAINED
+    - 3 = SYSOP_REASON_WITHDRAW
+    - 4 = SYSOP_REASON_ALCHEMY_REINFORCE
+    - 5 = SYSOP_REASON_FLEAMARKET_NETWORK
+    - 6 = SYSOP_REASON_SIEGE
+    - 255 = SYSOP_REASON_INVALID
+  - randomize_stats (`int` in [0,1]) ─ Set random stats if the item is equipable
+  - unk2 (`int`) ─ ? (Maybe plus if item is equipable?)
+  - payitem_index (`int`) ─ Index of the item list set at [InsertPayItemCodeName](#InsertPayItemCodeName) (LUA list index paradigm starts from 1)
+
+<sub>Example</sub>
+```lua
+InsertPayItemCodeName(3,
+  "ITEM_ETC_E051123_AGILITY_SCROLL", -- index: 1
+  "ITEM_ETC_E051123_EVATION_SCROLL", -- index: 2
+  "ITEM_ETC_E051123_HIT_SCROLL" -- index: 3
+)
+
+-- Add (5) pieces of "ITEM_ETC_E051123_EVATION_SCROLL"
+idx = 2
+amount = 5
+LuaAddItem_EXT(EventID,0,amount,SYSOP_REASON_EVENT,0,0,idx)
 ```
 
 
