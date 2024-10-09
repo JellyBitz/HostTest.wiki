@@ -210,7 +210,7 @@ Returns the unique id from NPC which is executing the current process
 ```jade
 LuaNpcHandlerNum()
 ```
-- RETURNS : (`int`) ─ unique identifier of NPC
+- RETURNS : (`int`) ─ Unique identifier of NPC
 
 <sub>Example</sub>
 ```lua
@@ -268,7 +268,7 @@ LuaShowMenu(type,actionlist_index_begin,actionlist_size,npc_id)
     - 1 = NOT_ACHIEVED
   - actionlist_index_begin (`int`) ─ Actions list index from [SetEventTwo](#SetEventTwo)
   - actionlist_size (`int`) ─ Actions list size
-  - npc_id (`int`) ─ unique identifier of NPC
+  - npc_id (`int`) ─ Unique identifier of NPC
 
 <sub>Example</sub>
 ```lua
@@ -285,6 +285,43 @@ MENU_TYPE_GREETING = 5
 idx = 1
 size = 2
 LuaShowMenu(MENU_TYPE_GREETING,EventID,idx,size,LuaNpcHandlerNum())
+```
+
+---
+
+LuaGetEventMenuResponse()
+
+### LuaGetEventMenuResponse
+Gets the player actions response using the menu
+```jade
+LuaGetEventMenuResponse()
+```
+- RETURNS : (`int`) ─ Index from response (using an unusual offset)
+
+<sub>Example</sub>
+```lua
+SetEventTwo(3,
+  "SN_TALK_QEV_LEVEL_CH_POTION_A",
+  "SN_TALK_QEV_LEVEL_CH_POTION_B",
+  "SN_TALK_COMMON_EXIT"
+)
+
+-- ...
+
+function GetTalkResponse()
+  return LuaGetEventMenuResponse()-TALK_RESPONSE_LIST_BASE
+end
+  
+-- ...
+
+talkResponse = GetTalkResponse()
+if talkResponse == 0 then -- SN_TALK_QEV_LEVEL_CH_POTION_A
+  -- code here
+elseif talkResponse == 1 then -- SN_TALK_QEV_LEVEL_CH_POTION_B
+  -- code here
+else -- SN_TALK_COMMON_EXIT
+  -- code here
+end
 ```
 
 ---
@@ -309,7 +346,8 @@ LuaEventInQuireSameItem(unk1,codename,type,unk2)
     - 0 = INQUIRE_SAMEITEM_OP_FIND_FIRST_SLOT ─ First inventory slot to be found
     - 1 = INQUIRE_SAMEITEM_OP_COUNT_FIRST_ITEM ─ Count the stack from first inventory slot found
     - 2 = INQUIRE_SAMEITEM_OP_COUNT_ALL_SAMEITEM ─ Count all inventory items found
-  - unk2 (`int`) ─ ? (0,-1)
+  - unk2 (`int`) ─ ? (0,-1, Maybe default return value?)
+- RETURNS : (`int`) ─ Slot or count, depends on searching method
 
 <sub>Example</sub>
 ```lua
@@ -320,7 +358,7 @@ end
 -- ...
 
 slot = GetSlotFromItem("ITEM_CH_BLADE_01_A")
-if slot > 0 then
+if slot >= 0 then
   -- item found
 end
 ```
@@ -350,7 +388,7 @@ LuaDelItem_EXT(unk1,slot,amount,reason_id,unk2)
 <sub>Example</sub>
 ```lua
 slot = GetSlotFromItem("ITEM_CH_BLADE_01_A")
-if slot > 0 then
+if slot >= 0 then
   -- item found
   LuaDelItem_EXT(0,slot,1,SYSOP_REASON_DRAINED,0)
 end
