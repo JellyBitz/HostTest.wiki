@@ -388,11 +388,10 @@ InsertPayItemCodeName(3,
   "ITEM_ETC_E051123_HIT_SCROLL" -- index: 3
 )
 
+-- ...
+
 -- Add (5) pieces of "ITEM_ETC_E051123_EVATION_SCROLL"
 idx = 2
 amount = 5
 LuaAddItem_EXT(EventID,0,amount,SYSOP_REASON_EVENT,0,0,idx)
 ```
-
-
-
